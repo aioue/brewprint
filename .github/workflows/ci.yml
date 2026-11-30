@@ -1,0 +1,49 @@
+# Exercises the real collection commands on a real Mac on every push. A Homebrew
+# change once broke collection for months without anyone noticing, and mocked
+# unit tests cannot catch that.
+#
+# Triggers are push and manual only. There is deliberately no schedule: GitHub
+# disables scheduled workflows after 60 days without a commit, so a schedule would
+# stop silently in exactly the quiet period it is meant to cover.
+name: ci
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Shellcheck
+        run: |
+          command -v shellcheck >/dev/null || brew install shellcheck
+          shellcheck ./*.sh scripts/*.sh
+
+      - name: Collect software (real run)
+        env:
+          # Skip the slow auto-update; the runner image's Homebrew is recent enough.
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        # The runner image has no mas; collection requires it so that App Store
+        # apps land in the Brewfile dump.
+        run: |
+          command -v mas >/dev/null || brew install mas
+          ./collect-software.sh
+
+      - name: Check the bootstrappable Brewfile
+        run: |
+          brewfile="output/$(hostname -s)/Brewfile_bootstrappable"
+          test -f "$brewfile"
+          grep -q '^brew "' "$brewfile"
+
+      - name: Restore dry run
+        run: python3 restore-software.py "output/$(hostname -s)/Brewfile_bootstrappable" --dry-run

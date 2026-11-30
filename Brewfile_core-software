@@ -1,0 +1,76 @@
+# ============================================================================
+# CORE SOFTWARE BREWFILE
+# ============================================================================
+#
+# This file contains essential software that I want on every machine,
+# regardless of whether it was collected from any specific source machine.
+#
+# This represents my "must-have" software baseline for clean installs.
+#
+# Usage:
+#   brew bundle install --file='Brewfile_core-software'
+#
+# To skip this step and use only the collected software, see the manual
+# steps section in the README for using Brewfile_bootstrappable directly.
+# ============================================================================
+
+# Distributed revision control system
+brew "git"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
+# Instant messaging application focusing on security
+cask "signal"
+cask "visual-studio-code"
+# Note-taking and knowledge base application
+cask "obsidian"
+# Improved top (interactive process viewer)
+brew "htop"
+# List USB devices, just like the Linux lsusb command
+brew "lsusb"
+# 'traceroute' and 'ping' in a single tool
+brew "mtr"
+# NCurses Disk Usage
+brew "ncdu"
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
+# Wrapper to colorize and simplify ping's output
+brew "prettyping"
+# Utility that provides fast incremental file transfer
+brew "rsync"
+# User interface to the TELNET protocol
+brew "telnet"
+# Terminal multiplexer
+brew "tmux"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Internet file retriever
+brew "wget"
+# Application launcher and productivity software
+cask "alfred", args: { appdir: "/Applications" }
+cask "bettertouchtool", args: { appdir: "/Applications" }
+# Sound and audio controller
+cask "soundsource"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# Web browser
+cask "google-chrome"
+# Multimedia player
+cask "vlc"
+# Desktop password and login vault
+mas "Bitwarden", id: 1352778147
+# Code editor
+cask "cursor"
+# System monitoring app
+cask "istat-menus"
+# Web browser focusing on privacy
+cask "brave-browser"
+# Voice and text chat software
+cask "discord"
+# Desktop client for GitHub repositories
+cask "github"
+# VPN client
+cask "mullvad-vpn"
+# Music streaming service
+cask "spotify"
+# Mind mapping and process visualization software (manual installation required)
+# Flying Logic - Available from: flyinglogic.com

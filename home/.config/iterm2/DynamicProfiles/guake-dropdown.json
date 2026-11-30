@@ -1,0 +1,25 @@
+{
+  "Profiles" : [
+    {
+      "Rewritable" : true,
+      "HotKey Characters" : "§",
+      "Guid" : "B5A9C2E1-2F3D-4A6B-9C1E-7D8F0A1B2C3D",
+      "Normal Font" : "Menlo-Regular 13",
+      "Name" : "Dropdown",
+      "HotKey Characters Ignoring Modifiers" : "§",
+      "Use Separate Colors for Light and Dark Mode" : false,
+      "Window Type" : 2,
+      "Has Hotkey" : true,
+      "Space" : -1,
+      "Timestamps Visible" : true,
+      "Transparency" : 0.050000000000000003,
+      "Blur Radius" : 20,
+      "Columns" : 200,
+      "Non Ascii Font" : "Menlo-Regular 13",
+      "HotKey Key Code" : 10,
+      "Blur" : true,
+      "Dynamic Profile Parent Name" : "Default",
+      "Rows" : 24
+    }
+  ]
+}

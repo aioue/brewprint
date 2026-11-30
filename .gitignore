@@ -1,0 +1,10 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# macOS system files
+.DS_Store
+
+# Output is one machine's full software inventory, so it is never committed here.
+# To keep its history, make output/ a clone of a private repo (see the README).
+output/
